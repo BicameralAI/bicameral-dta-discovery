@@ -1,0 +1,30 @@
+# Bicameral DTA discovery (MVP)
+
+Public Streamable HTTP MCP for **direct-to-agent discovery**. Not the local daemon. Not MCP v0.2 (`ingest` / `preflight` / `review`). Not a Decision Ledger.
+
+`verify` always returns `ungrounded` plus **deployment options**. Intent is not stored. `/stats` is counts only.
+
+Investigation: [bicameral-bot#1150](https://github.com/BicameralAI/bicameral-bot/issues/1150).
+
+## Why not the daemon / v0.2
+
+The daemon is one OS user, one event store, pairing, `Promote`. v0.2 tools talk to that daemon. A public hit-counter must not inherit that.
+
+Later **hosted-history** (Confidential custody, contradiction vs prior Decisions) is a different config and needs a new ADR (ADR-0025 §6). That may extract SMR/preflight as a kernel. This MVP does not.
+
+Traffic routing for v0 is Cloud Run. No extra gateway.
+
+## MCP
+
+`POST /mcp` — JSON-RPC Streamable HTTP.
+
+## Deploy
+
+```bash
+gcloud run deploy bicameral-dta-discovery \
+  --project=bicameral-mcp \
+  --region=us-central1 \
+  --source=. \
+  --allow-unauthenticated \
+  --set-env-vars=GOOGLE_CLOUD_PROJECT=bicameral-mcp
+```
