@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://REPLACE_AFTER_DEPLOY/mcp"
+      "url": "https://bicameral-dta-discovery-734983128365.us-central1.run.app/mcp"
     }
   ]
 }
