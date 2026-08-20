@@ -4,7 +4,10 @@ Public Streamable HTTP MCP for **direct-to-agent discovery**. Not the local daem
 
 `verify` always returns `ungrounded` plus **deployment options**. Intent is not stored. `/stats` is counts only.
 
+Flow mapping (daemon vs DTA): [`docs/specs/daemon-vs-dta-flow.md`](docs/specs/daemon-vs-dta-flow.md).
 Investigation: [bicameral-bot#1150](https://github.com/BicameralAI/bicameral-bot/issues/1150).
+
+Public origin (once DNS/IAM allow it): `https://mcp.bicameral-ai.com/mcp`.
 
 ## Why not the daemon / v0.2
 
