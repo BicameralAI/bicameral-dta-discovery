@@ -18,13 +18,16 @@ Traffic routing for v0 is Cloud Run. No extra gateway.
 
 `POST /mcp` — JSON-RPC Streamable HTTP.
 
-## Deploy
+## Live
+
+`https://bicameral-dta-discovery-734983128365.us-central1.run.app/mcp`
+
+Org policy currently blocks `allUsers` as Cloud Run invoker, so anonymous agents and directory crawlers get 403 until we add an exception or a public front (Cloudflare). Google-authenticated smoke tests pass. `/stats` is counts only.
 
 ```bash
 gcloud run deploy bicameral-dta-discovery \
   --project=bicameral-mcp \
   --region=us-central1 \
   --source=. \
-  --allow-unauthenticated \
   --set-env-vars=GOOGLE_CLOUD_PROJECT=bicameral-mcp
 ```
